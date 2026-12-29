@@ -32,6 +32,27 @@ It operates entirely on PSBT data, public wallet information and your declared i
 Its verdict is **advisory review guidance — not a guarantee of safety**. A clean report
 means none of its rules fired, nothing more.
 
+## Try it with a sample payment
+
+From the repository root with Rust 1.85 or newer, run the CLI against an
+[unsigned test fixture](fixtures/valid/example-payment.md) and its
+[payment intent](examples/intent.toml). No wallet is needed.
+
+```bash
+cargo run --locked -p psbt-guard-cli -- verify fixtures/valid/example-payment.base64 --intent examples/intent.toml
+```
+
+The sample declares both outputs as recipients. They total 99,000 satoshis
+against a 100,000-satoshi input. The difference appears as an informational
+finding and the command exits with code `0`.
+
+```text
+PG201 [Info] Absolute fee calculated
+All funding UTXOs are present. The transaction pays an absolute fee of 1000 sat.
+```
+
+See [the examples](examples/README.md) for a mismatch that exits with code `1`.
+
 ## Usage
 
 ```bash
@@ -64,11 +85,13 @@ descriptor-based change ownership verification is planned for M4.
 ## Building
 
 ```bash
-cargo build --workspace
-cargo run -p psbt-guard-cli -- --help
+cargo build --workspace --locked
+cargo test --workspace --locked
+cargo run --locked -p psbt-guard-cli -- --help
 ```
 
-Requires Rust 1.74+. The workspace contains `psbt-guard-core` (reusable analysis
+The locked dependencies require Rust 1.85 or newer. CI tests the workspace on
+1.85.0 and stable. The workspace contains `psbt-guard-core` (reusable analysis
 library, no I/O) and `psbt-guard-cli` (the `psbt-guard` binary).
 
 > **macOS/Homebrew note**: if `cargo`/`rustc` are "not found", Rust was likely installed
@@ -79,6 +102,7 @@ library, no I/O) and `psbt-guard-cli` (the `psbt-guard` binary).
 ## Documentation
 
 - [`PLAN.md`](PLAN.md) — problem statement, architecture, milestones
+- [`docs/architecture.md`](docs/architecture.md) — library boundaries and report ordering
 - [`docs/rule-catalogue.md`](docs/rule-catalogue.md) — stable finding codes
 - [`docs/threat-model.md`](docs/threat-model.md) — what it does and doesn't defend against
 - [`docs/learning-journal.md`](docs/learning-journal.md) — Rust/Bitcoin concepts log

@@ -1,4 +1,4 @@
-# Example payment-intent manifest for `psbt-guard verify <PSBT> --intent intent.toml`.
+# Example payment intent for fixtures/valid/example-payment.base64.
 #
 # TOML is the primary format; a `.json` file with the same structure is also accepted.
 
@@ -9,11 +9,11 @@ network = "testnet"
 # recipient nor the change policy is reported as an undeclared output (PG303).
 [[recipients]]
 address = "mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJRfn"
-amount_sat = 150_000
+amount_sat = 60_000
 
 [[recipients]]
 address = "n2eMqTT929pb1RDNuqEnxdaLau1rxy3efi"
-amount_sat = 25_000
+amount_sat = 39_000
 # Optional per-recipient tolerance for amount mismatch (default 0).
 amount_tolerance_sat = 0
 
@@ -24,4 +24,4 @@ max_absolute_fee_sat = 5_000
 [change_policy]
 # How many undeclared outputs are tolerated as change candidates.
 # M4 will add descriptor-based verification that change really pays your wallet.
-max_change_outputs = 1
+max_change_outputs = 0
