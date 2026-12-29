@@ -5,8 +5,8 @@ members = ["crates/psbt-guard-core", "crates/psbt-guard-cli"]
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-# Floor set by clap 4.5; bitcoin 0.32 itself only needs 1.60.
-rust-version = "1.74"
+# The locked clap and indexmap releases require Rust 1.85.
+rust-version = "1.85"
 license = "MIT OR Apache-2.0"
 authors = ["psbt-guard contributors"]
 description = "Offline, read-only PSBT intent verifier: checks a PSBT against a user-declared payment intent before signing"

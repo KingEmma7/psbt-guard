@@ -222,6 +222,27 @@ fn inspect_critical_sighash_exits_1() {
 }
 
 #[test]
+fn readme_example_matches_constructed_payment() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let payment = root.join("fixtures/valid/example-payment.base64");
+    let intent = root.join("examples/intent.toml");
+    assert_eq!(
+        fs::read_to_string(&payment).expect("read example").trim(),
+        verification_psbt_base64(60_000, 39_000)
+    );
+
+    psbt_guard()
+        .arg("verify")
+        .arg(payment)
+        .arg("--intent")
+        .arg(intent)
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("PG201"))
+        .stdout(predicate::str::contains("0 violation"));
+}
+
+#[test]
 fn verify_matching_intent_exits_0() {
     let intent = write_intent(60_000, 2_000);
 
